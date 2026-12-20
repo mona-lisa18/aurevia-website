@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-obsidian: #09090B;
+  --color-obsidian-soft: #111116;
+  --color-obsidian-card: #14141A;
+  --color-ivory: #FAF9F6;
+  --color-sand: #F2EFE9;
+  --color-border-warm: #E5E1D8;
+  --color-ink: #111114;
+  --color-ink-muted: #5C5B63;
+  --color-gold: #D4A04A;
+  --color-gold-light: #F0C97D;
+  --color-gold-dark: #A67527;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.light-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 20, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f5d896 0%, #d4a04a 52%, #a67527 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
